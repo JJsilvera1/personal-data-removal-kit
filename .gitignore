@@ -1,0 +1,9 @@
+/private/
+/exports/
+.env
+.env.*
+*.local.json
+*.local.csv
+*DROP_status.csv
+*DROP outreach tracker.csv
+__pycache__/

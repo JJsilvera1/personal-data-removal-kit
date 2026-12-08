@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-08",
+  "jurisdiction": "US–OR",
+  "listings": [
+    {
+      "listing_id": "L-1",
+      "source_url": "https://community.example/people/rivermorgan",
+      "match": "candidate",
+      "visibility": "live",
+      "categories": [
+        "username"
+      ],
+      "choice": "undecided",
+      "last_checked": "2026-12-08",
+      "evidence": [
+        {
+          "source_kind": "public_page",
+          "observed_at": "2026-12-08",
+          "summary": "Handle resembles a user-approved search term. No independent identity evidence yet."
+        }
+      ]
+    },
+    {
+      "listing_id": "L-2",
+      "broker_id": "site-example-directory",
+      "source_url": "https://directory.example/profile/123",
+      "match": "user_confirmed",
+      "choice": "act",
+      "categories": [
+        "name",
+        "location"
+      ],
+      "last_checked": "2026-12-08",
+      "visibility": "live",
+      "evidence": [
+        {
+          "source_kind": "public_page",
+          "observed_at": "2026-12-08",
+          "summary": "Public listing was visible."
+        },
+        {
+          "source_kind": "user_report",
+          "observed_at": "2026-12-08",
+          "summary": "User confirmed the listed former city."
+        }
+      ]
+    },
+    {
+      "listing_id": "L-3",
+      "broker_id": "site-example-lookup",
+      "source_url": "https://lookup.example/record/456",
+      "match": "user_confirmed",
+      "choice": "act",
+      "categories": [
+        "name",
+        "location"
+      ],
+      "last_checked": "2026-12-08",
+      "visibility": "unable_to_verify",
+      "evidence": [
+        {
+          "source_kind": "public_page",
+          "observed_at": "2026-12-08",
+          "summary": "Browser received an access-denied page on the follow-up visit."
+        }
+      ]
+    },
+    {
+      "listing_id": "L-4",
+      "broker_id": "site-example-records",
+      "source_url": "https://records.example/person/789",
+      "match": "user_confirmed",
+      "choice": "act",
+      "categories": [
+        "name",
+        "location"
+      ],
+      "last_checked": "2026-12-08",
+      "visibility": "no_longer_visible",
+      "evidence": [
+        {
+          "source_kind": "public_page",
+          "observed_at": "2026-12-08",
+          "summary": "The exact confirmed listing URL displayed a publisher page stating that the listing was unavailable."
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "request_id": "R-1",
+      "listing_id": "L-2",
+      "action": "public_suppression",
+      "channel": "web_form",
+      "fields_shared": [
+        "listing URL",
+        "reply email"
+      ],
+      "approved_on": "2026-12-08",
+      "last_checked": "2026-12-08",
+      "status": "awaiting_confirmation",
+      "destination": "https://directory.example/opt-out",
+      "submitted_on": "2026-12-08",
+      "reference": "EXAMPLE-410",
+      "next_check": "2026-12-11",
+      "evidence": [
+        {
+          "source_kind": "broker_message",
+          "observed_at": "2026-12-08",
+          "summary": "Confirmation email arrived.",
+          "reference": "EXAMPLE-410"
+        },
+        {
+          "source_kind": "user_report",
+          "observed_at": "2026-12-08",
+          "summary": "Confirmation returned to a blank form."
+        }
+      ]
+    },
+    {
+      "request_id": "R-2",
+      "listing_id": "L-3",
+      "action": "public_suppression",
+      "channel": "manual",
+      "status": "draft",
+      "destination": "https://lookup.example/privacy",
+      "fields_shared": [],
+      "next_check": "2026-12-11",
+      "evidence": [
+        {
+          "source_kind": "public_page",
+          "observed_at": "2026-12-08",
+          "summary": "Automated access to the opt-out form was denied. Manual review remains open."
+        }
+      ]
+    },
+    {
+      "request_id": "R-3",
+      "listing_id": "L-4",
+      "action": "record_deletion",
+      "channel": "email",
+      "status": "broker_confirmed_deletion",
+      "destination": "privacy@records.example",
+      "fields_shared": [
+        "listing URL",
+        "reply email"
+      ],
+      "approved_on": "2026-12-07",
+      "submitted_on": "2026-12-07",
+      "reference": "EXAMPLE-983",
+      "next_check": "2027-01-08",
+      "evidence": [
+        {
+          "source_kind": "broker_message",
+          "observed_at": "2026-12-08",
+          "summary": "Broker confirmed it found and deleted the matched records.",
+          "reference": "EXAMPLE-983"
+        }
+      ]
+    }
+  ],
+  "drop_reports": [],
+  "open_questions": [
+    "Is rivermorgan a handle you used?",
+    "Approve the exact support follow-up for R-1 after reviewing it."
+  ]
+}

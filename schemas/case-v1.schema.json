@@ -1,0 +1,359 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personal Data Removal Kit case v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "listings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "listing_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "broker_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https?://"
+          },
+          "match": {
+            "enum": [
+              "candidate",
+              "user_confirmed",
+              "rejected",
+              "unresolved"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "unknown",
+              "live",
+              "no_longer_visible",
+              "unable_to_verify",
+              "reappeared"
+            ]
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "choice": {
+            "enum": [
+              "undecided",
+              "keep",
+              "monitor",
+              "act"
+            ]
+          },
+          "last_checked": {
+            "type": "string",
+            "format": "date"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_kind": {
+                  "enum": [
+                    "public_page",
+                    "official_registry",
+                    "broker_message",
+                    "user_report",
+                    "drop_export"
+                  ]
+                },
+                "observed_at": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "summary": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reference": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "source_kind",
+                "observed_at",
+                "summary"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "listing_id",
+          "match",
+          "visibility",
+          "categories",
+          "choice",
+          "evidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "broker_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "listing_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "enum": [
+              "correction",
+              "public_suppression",
+              "sale_sharing_opt_out",
+              "record_deletion",
+              "search_result_removal",
+              "source_clarification"
+            ]
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "approved",
+              "awaiting_confirmation",
+              "submitted",
+              "broker_confirmed_deletion",
+              "opted_out",
+              "outcome_confirmed",
+              "denied",
+              "closed_unknown"
+            ]
+          },
+          "channel": {
+            "enum": [
+              "web_form",
+              "email",
+              "manual",
+              "portal"
+            ]
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fields_shared": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "approved_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "submitted_on": {
+            "type": "string",
+            "format": "date"
+          },
+          "last_checked": {
+            "type": "string",
+            "format": "date"
+          },
+          "next_check": {
+            "type": "string",
+            "format": "date"
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_kind": {
+                  "enum": [
+                    "public_page",
+                    "official_registry",
+                    "broker_message",
+                    "user_report",
+                    "drop_export"
+                  ]
+                },
+                "observed_at": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "summary": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reference": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "source_kind",
+                "observed_at",
+                "summary"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "request_id",
+          "action",
+          "status",
+          "channel",
+          "destination",
+          "fields_shared",
+          "evidence"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "approved",
+                    "awaiting_confirmation",
+                    "submitted",
+                    "broker_confirmed_deletion",
+                    "opted_out",
+                    "outcome_confirmed",
+                    "denied",
+                    "closed_unknown"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "approved_on"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "awaiting_confirmation",
+                    "submitted",
+                    "broker_confirmed_deletion",
+                    "opted_out",
+                    "outcome_confirmed",
+                    "denied",
+                    "closed_unknown"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "submitted_on"
+              ],
+              "properties": {
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "listing_id"
+                ]
+              },
+              {
+                "required": [
+                  "broker_id"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "drop_reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "broker_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "broker_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reported_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reported_date": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "broker_id",
+          "broker_name",
+          "reported_status",
+          "reported_date"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "as_of",
+    "jurisdiction",
+    "listings",
+    "requests",
+    "drop_reports",
+    "open_questions"
+  ],
+  "additionalProperties": false
+}

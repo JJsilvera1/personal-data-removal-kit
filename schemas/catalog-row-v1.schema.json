@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Personal Data Removal Kit catalog row v1",
+  "type": "object",
+  "properties": {
+    "broker_id": {
+      "type": "string",
+      "pattern": "^(ca-[0-9]+|site-[a-z0-9-]+)$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "string"
+    },
+    "domain": {
+      "type": "string"
+    },
+    "website": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "discovery_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "privacy_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        {
+          "const": ""
+        }
+      ]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "checked_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "route_basis": {
+      "enum": [
+        "registry_reported",
+        "publisher_page"
+      ]
+    }
+  },
+  "required": [
+    "broker_id",
+    "name",
+    "aliases",
+    "domain",
+    "website",
+    "discovery_url",
+    "privacy_url",
+    "jurisdiction",
+    "source",
+    "checked_on",
+    "route_basis"
+  ],
+  "additionalProperties": false
+}

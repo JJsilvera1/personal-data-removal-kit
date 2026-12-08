@@ -1,0 +1,8 @@
+kind,id,broker_id,listing_id,action,match,visibility,request_status,source_url,reference,last_checked,next_check
+listing,L-1,,,,candidate,live,,https://community.example/people/rivermorgan,,2026-12-08,
+listing,L-2,site-example-directory,,,user_confirmed,live,,https://directory.example/profile/123,,2026-12-08,
+listing,L-3,site-example-lookup,,,user_confirmed,unable_to_verify,,https://lookup.example/record/456,,2026-12-08,
+listing,L-4,site-example-records,,,user_confirmed,no_longer_visible,,https://records.example/person/789,,2026-12-08,
+request,R-1,,L-2,public_suppression,,,awaiting_confirmation,,EXAMPLE-410,2026-12-08,2026-12-11
+request,R-2,,L-3,public_suppression,,,draft,,,,2026-12-11
+request,R-3,,L-4,record_deletion,,,broker_confirmed_deletion,,EXAMPLE-983,,2027-01-08
